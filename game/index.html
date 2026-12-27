@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — Dispatch replay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="replay.css">
+<main>
+  <header>
+    <div class="brand"><i></i>BotArena</div>
+    <span class="sub">DISPATCH &nbsp; / &nbsp; SEALED BIDS</span>
+    <form id="setup">
+      <label for="seed">SEED</label>
+      <input id="seed" type="number" value="417" required min="0" max="4294967295" step="1">
+      <button>Load duel</button>
+    </form>
+  </header>
+  <div class="meta">
+    <div><small id="mode">DUEL REPLAY</small><h1 id="title"></h1></div>
+    <div><small>SEED</small><strong id="key"></strong></div>
+    <div><small>LOG HASH · FNV-1A</small><strong id="digest"></strong></div>
+  </div>
+  <section id="board" aria-label="Current order and bot ledgers"></section>
+  <section class="ruling" aria-live="polite">
+    <b id="award"></b><span id="reason"></span><strong id="profit"></strong>
+  </section>
+  <section class="deck">
+    <div class="toolbar">
+      <button id="prev" aria-label="Previous order">◀</button>
+      <button id="play">Play</button>
+      <button id="next" aria-label="Next order">▶</button>
+      <b id="counter"></b><span>Seat 1 wins ties &nbsp; / &nbsp; Seats swap after 30</span>
+    </div>
+    <div id="track"></div>
+  </section>
+  <footer>01 &nbsp; / &nbsp; 02 &nbsp; &nbsp; SAME ORDERS · FRESH CAPACITY EACH LEG <span>← &nbsp; → &nbsp; Step &nbsp; &nbsp; Space &nbsp; Play / pause</span></footer>
+</main>
+<script src="duel.js"></script>
+<script src="replay.js"></script>
+</html>

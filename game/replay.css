@@ -1,0 +1,74 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f2ec;color:#15212d;font:16px Arial,sans-serif}
+main{width:min(1152px,94%);margin:auto}
+header,.row,.meta,.toolbar,.ruling,footer,form{display:flex;align-items:center;gap:15px}
+header{height:76px;border-bottom:2px solid}
+.brand{font-size:30px;letter-spacing:-1.7px;font-weight:900;display:flex;gap:12px;align-items:center}
+.brand i{background:repeating-linear-gradient(90deg,#183ff0 0 9px,transparent 9px 13px);width:35px;height:25px;transform:skew(-20deg)}
+.sub,small,label,footer{font:700 13px Consolas,monospace;letter-spacing:1.2px}
+.sub{color:#526170;margin-left:10px}
+form,.row>:last-child,.toolbar span,.ruling strong,footer span{margin-left:auto}
+button,input{font:700 16px Arial;border:1px solid #b4babf;border-radius:6px;background:white;color:inherit;height:40px;padding:0 16px}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled){filter:brightness(.91)}
+button:focus-visible,input:focus-visible{outline:3px solid #db671e;outline-offset:2px}
+input{width:153px;font-family:Consolas,monospace}
+form button,#play{background:#15212d;color:#fff;border:0}
+.meta{justify-content:space-between;padding:24px 0;gap:32px}
+.meta>:first-child{flex:1}
+.meta small{color:#536271}
+.meta strong,h1{display:block;font:bold 48px/1.08 Consolas,monospace;letter-spacing:-2px;margin:5px 0 0}
+h1{font:900 49px/1 Arial;letter-spacing:-2.5px}
+#board{display:grid;grid-template-columns:1fr .77fr 1fr;gap:12px}
+article{border-radius:14px;padding:24px 28px}
+.c0{--ink:#2048d4;--bg:#e0e8ff}
+.c1{--ink:#ad4117;--bg:#ffe3d1}
+.bot{color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 17%,transparent)}
+h2{font-size:30px;letter-spacing:-1px;margin:0}
+.symbol{font-size:27px}
+.quote{margin:22px 0 15px}
+em{display:block;font:900 72px/.99 Arial;letter-spacing:-4px}
+.quote b{background:var(--ink);color:white;border-radius:5px;padding:8px 11px;font-size:15px}
+.bars{display:flex;gap:3px;margin:9px 0 15px}
+.bars i{height:22px;flex:1;background:#17212b1c;border-radius:2px}
+.bars .full{background:var(--ink)}
+.spent{border:1px dashed currentColor}
+.total{border-top:1px solid #17212b30;padding-top:10px}
+.total strong{font-size:36px}
+.cargo{background:#182938;color:#fff;text-align:center}
+.cargo small{color:#c2d1dc}
+svg{display:block;width:100%;height:105px;margin-top:7px}
+.cargo h2{margin-bottom:20px}
+.cargo .row{padding:9px 0;border-top:1px solid #ffffff30;color:#d7e2ec}
+.cargo b{color:white;font:700 20px Consolas,monospace}
+.ruling{background:white;border:1px solid #d6d9d6;border-radius:10px;margin:12px 0 16px;padding:17px 22px;font-size:19px}
+.ruling span{color:#50606d;border-left:1px solid #bfc5c8;padding-left:18px}
+.ruling strong{font:700 23px Consolas,monospace}
+.toolbar{gap:7px}
+#play{width:100px}
+#counter{font:700 20px Consolas,monospace;margin-left:12px}
+.toolbar span,footer{color:#536170;font-size:14px}
+#track{display:flex;gap:4px;margin:17px 0}
+#track button{flex:1;min-width:0;height:24px;background:var(--ink,#d3d6d6);padding:0;border:0;border-radius:3px}
+#track .c-1{background:repeating-linear-gradient(-45deg,#89929b 0 3px,#bcc5cc 3px 6px)}
+#track button:nth-child(31){margin-left:14px}
+#track .current{outline:2px solid #17212b;outline-offset:2px}
+footer{font-size:12px;letter-spacing:.7px;padding-bottom:15px}
+@media(max-width:1000px){
+  article{padding:18px 14px}.row{gap:8px}.sub{display:none}
+  .meta strong,h1{font-size:36px}.meta{gap:16px}
+  .quote b{font-size:13px;padding:6px}h2{font-size:25px}
+}
+@media(max-width:760px){
+  header,.meta,.toolbar,.ruling,footer{flex-wrap:wrap;height:auto;padding:12px 0}
+  form{margin:0;gap:6px}input{width:130px}
+  #board{grid-template-columns:1fr 1fr}.cargo{grid-column:1/-1;grid-row:1}
+  .cargo svg,.symbol,footer span,.toolbar span{display:none}
+  .cargo h2{margin:5px}.cargo .row{padding:4px}
+  .bot .row{flex-wrap:wrap}.meta strong,h1{font-size:27px}
+  .quote{margin-top:10px}em{font-size:46px}.bars{gap:1px}
+  .ruling{padding:12px;font-size:16px}.ruling span{border:0;padding:0}
+  #track{display:grid;grid-template-columns:repeat(30,1fr)}
+  #track button:nth-child(31){margin:0}
+}
