@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { buildDossier } from './vendor/makefun-game.ts';
 
@@ -8,11 +8,22 @@ const images = readdirSync(resolve(sourceRoot, 'screenshots'));
 if (images.length < 3 || images.length > 4) {
   throw new Error('Expected three or four captured replay frames.');
 }
-mkdirSync(outputRoot, { recursive: true });
+// Copy regular project files explicitly. Node 22's recursive copy failed
+// on a Windows build host. Never follow links outside the game tree.
+function copyTree(origin: string, destination: string) {
+  mkdirSync(destination, { recursive: true });
+  for (const item of readdirSync(origin, { withFileTypes: true })) {
+    const from = resolve(origin, item.name);
+    const to = resolve(destination, item.name);
+    if (item.isDirectory()) copyTree(from, to);
+    else if (item.isFile()) copyFileSync(from, to);
+    else throw new Error('Only regular game files and directories are supported');
+  }
+}
 for (const folder of ['game', 'screenshots']) {
   const origin = resolve(sourceRoot, folder);
   const destination = resolve(outputRoot, folder);
-  cpSync(origin, destination, { recursive: true, force: true });
+  copyTree(origin, destination);
 }
 const dossierBytes = buildDossier(outputRoot, {
   screenshots: { max_bytes: 256 * 1024, max: 4 },
