@@ -1,40 +1,105 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BotArena — Dispatch replay</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="replay.css">
-<main>
-  <header>
-    <div class="brand"><i></i>BotArena</div>
-    <span class="sub">DISPATCH &nbsp; / &nbsp; SEALED BIDS</span>
-    <form id="setup">
-      <label for="seed">SEED</label>
-      <input id="seed" type="number" value="417" required min="0" max="4294967295" step="1">
-      <button>Load duel</button>
-    </form>
-  </header>
-  <div class="meta">
-    <div><small id="mode">DUEL REPLAY</small><h1 id="title"></h1></div>
-    <div><small>SEED</small><strong id="key"></strong></div>
-    <div><small>LOG HASH · FNV-1A</small><strong id="digest"></strong></div>
-  </div>
-  <section id="board" aria-label="Current order and bot ledgers"></section>
-  <section class="ruling" aria-live="polite">
-    <b id="award"></b><span id="reason"></span><strong id="profit"></strong>
-  </section>
-  <section class="deck">
-    <div class="toolbar">
-      <button id="prev" aria-label="Previous order">◀</button>
-      <button id="play">Play</button>
-      <button id="next" aria-label="Next order">▶</button>
-      <b id="counter"></b><span>Seat 1 wins ties &nbsp; / &nbsp; Seats swap after 30</span>
-    </div>
-    <div id="track"></div>
-  </section>
-  <footer>01 &nbsp; / &nbsp; 02 &nbsp; &nbsp; SAME ORDERS · FRESH CAPACITY EACH LEG <span>← &nbsp; → &nbsp; Step &nbsp; &nbsp; Space &nbsp; Play / pause</span></footer>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BotArena · Freight exchange</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="replay.css">
+<link rel="stylesheet" href="lab.css"></head><body>
+<header><div class="wrap"><strong class="brand"><i></i>BotArena</strong>
+<nav><button id="arena" aria-pressed="true">Dispatch</button><button id="replay" aria-pressed="false">Replay</button><button id="league" aria-pressed="false">League</button><button id="compare" aria-pressed="false">Compare</button></nav>
+<span class="offline">● &nbsp; OFFLINE</span><button id="dev">Developer</button>
+<button id="help" aria-label="How to play">Rules</button></div></header>
+<main class="wrap">
+<section id="desk">
+<form id="setup">
+<label>BOT A<select id="a"></select></label>
+<span class="versus">VS</span>
+<label>BOT B<select id="b"></select></label>
+<label>SEED<input type="number" id="seed" required min="0" max="4294967295" value="417" step="1"></label>
+<button class="primary" id="start">Start duel →</button>
+</form>
+<div id="tuning" hidden></div>
+<div id="loaded" hidden></div>
+<div id="pending" role="status" hidden>Changes pending. Start a new duel to apply.</div>
+<div id="insight" hidden>
+<div><small id="turnLabel"></small><b id="swing"></b></div>
+<div id="explain"></div><div><small>FINAL PROFIT</small><b id="totals"></b></div>
+</div>
+<div class="meta"><div><small id="mode"></small><h1 id="title"></h1></div>
+<div><small>SEED</small><strong id="key"></strong></div><div><small>LOG HASH</small><strong id="digest"></strong></div></div>
+<div id="board"></div>
+<div class="ruling" aria-live="polite"><b id="award"></b><span id="reason"></span><strong id="profit"></strong></div>
+<section class="deck">
+<div class="toolbar">
+<button id="prev" aria-label="Previous order">◀</button><button id="play">Play</button><button id="next" aria-label="Next order">▶</button>
+<b id="counter"></b><button id="speed" aria-label="Change playback speed">1×</button>
+<span class="note">Seat 1 wins ties · 24 units per leg</span>
+<button id="keyOrder">Key order</button>
+<button id="end">Result →</button></div>
+<div id="track"></div>
+<div class="legend"><span>01 &nbsp; FIRST LEG</span><span>02 &nbsp; SEATS SWAP</span></div>
+</section></section>
+<section id="standings" hidden>
+<div class="meta"><div><small>ROUND ROBIN &nbsp; / &nbsp; SEEDS 10000–10019</small><h1>Freight league</h1></div>
+<div><small>DUELS</small><strong>120</strong></div><div><small>ORDERS</small><strong>7,200</strong></div></div>
+<div id="ranking"></div>
+<div class="leagueNote">Two legs per duel · Win 3 / Draw 1 / Loss 0 · Average profit breaks ties</div>
+<h2>Head to head <small>W / D / L</small></h2>
+<p class="leagueNote">Read across each row for wins, draws and losses. Select a cell for 20 duels.</p>
+<table id="pairs" aria-label="Head to head from each row bot’s perspective"></table>
+<h3 id="pairTitle" aria-live="polite"></h3><div id="matches"></div>
+</section>
+<section id="lab" hidden>
+<div class="meta"><div><small>VERSION LAB &nbsp; / &nbsp; BOTH SEATS</small><h1>Compare bids</h1></div>
+<div class="labNote">Same orders against Atlas, Pace and Draw.<br>Each seed runs twice with seats swapped.</div></div>
+<form id="experiment">
+<label>VERSION X<select id="x"><option value="0">Kestrel · v1</option><option value="4">Custom</option></select></label>
+<label>VERSION Y<select id="y" required><option value="">Select version</option><option value="0">Kestrel · v1</option><option value="4">Custom</option></select></label>
+<label class="seeds">SEEDS · UP TO 10<input id="sample" value="417, 6, 2" required maxlength="128"></label>
+<button class="primary">Run comparison →</button></form>
+<div id="tuneLab" hidden></div>
+<p role="status" id="labStatus">Select a challenger to see exactly which orders changed.</p>
+<div id="labResults" hidden>
+<div id="metrics"></div>
+<div class="row filter"><h2>Changed orders</h2><select id="filter" aria-label="Filter changes"><option>All changes</option><option>Result</option><option>Capacity</option><option>Bid only</option></select></div>
+<div class="labNote">A / B shows your bot and opponent. Open X or Y to replay that exact order.</div>
+<div id="changes"></div>
+<div class="row pages"><button id="earlier">← Previous</button><span id="pageNo"></span><button id="later">Next →</button></div>
+</div>
+</section>
 </main>
-<script src="duel.js"></script>
-<script src="replay.js"></script>
-</html>
+<dialog id="rules"><button id="close">Close ×</button><h2>Win the dispatch</h2>
+<p>Pick two bots and a seed. Start the duel to reveal both sealed bids together. Step back and forth with ← and → or select an order on the timeline.</p>
+<p>Each order costs 3 points per unit. The lowest whole bid above cost and within the ceiling wins, provided the bot has enough capacity. Seat 1 wins ties. If neither qualifies, the cargo stays put.</p>
+<p>The winner spends units and keeps the bid minus cost. After 30 orders, seats swap and both bots get 24 fresh units. The same orders repeat. Highest total profit wins, equal totals draw.</p>
+<p>Solid bars show capacity left. Dotted slots show units spent on this order. Striped orders were unallocated.</p>
+<p>Key order jumps to the last lead that held through the finish, or the last equalizer in a draw. The gold marker is independent of the black playhead. Speed cycles through 1×, 2×, 4× and 8×. Replay shows the loaded duel. Start duel applies pending selections.</p></dialog>
+<dialog id="tools" aria-labelledby="devTitle">
+<div class="row"><div><small>OFFLINE TOOLKIT</small><h2 id="devTitle">Developer</h2></div><button id="dismiss">Close ×</button></div>
+<div class="columns">
+<section>
+<h3>Strategy interface</h3>
+<p>Each bot receives a frozen view of one order. It sees its own capacity, never the other bid.</p>
+<pre>function bid({ size, ceiling,
+  left, order, roll }) {
+  const cost = 3 * size;
+  if (left &lt; size ||
+      cost &gt;= ceiling)
+    return null;
+  return cost + 1;
+}</pre>
+<p><b>size</b> 1–5 units · <b>ceiling</b> 8–28 points<br><b>left</b> 0–24 · <b>order</b> 1–30 per leg<br><b>roll</b> seeded fraction in [0, 1)</p>
+<p>Return a whole bid above cost and at most the ceiling, or null to pass. Register the function with a name, style and version in <code>game/duel.js</code>.</p>
+</section>
+<section>
+<h3>Full duel log</h3>
+<div id="logInfo"></div>
+<div class="actions"><button id="exportLog">Export JSON</button><button id="download">Save file ↓</button><button id="openFile">Open file</button></div>
+<input id="logFile" type="file" accept=".json,application/json" hidden>
+<label for="json">JSON · 60 FRAMES · MAX 256 KiB</label>
+<textarea id="json" wrap="off" spellcheck="false" placeholder="Export, paste or open a local log."></textarea>
+<div class="actions"><button class="primary" id="importLog">Verify &amp; load →</button><button id="clearLog">Clear text</button></div>
+<p id="logStatus" role="status">The duel is held while this panel is open. Valid logs load paused on order 1. Close to return without changes.</p>
+</section></div>
+</dialog>
+<script src="duel.js"></script><script src="yard.js"></script><script src="league.js"></script><script src="compare.js"></script><script src="replay.js"></script><script src="lab.js"></script><script src="log.js"></script><script src="tools.js"></script>
+</body></html>

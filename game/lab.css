@@ -1,0 +1,83 @@
+#loaded,#labStatus,.labNote,.tuner span{color:#486071;font-size:15px;line-height:1.45}
+#tools{width:min(980px,95vw);max-height:94vh;padding:24px 28px}
+#tools .row{border-bottom:1px solid var(--line);padding-bottom:12px}
+#tools button{float:none;font-size:14px;padding:0 12px}
+#tools h3{margin:15px 0 8px}
+#tools p{font-size:15px;margin:8px 0}
+#tools pre,#tools textarea{font:15px/1.4 Consolas,monospace;border-radius:8px}
+#tools pre{background:#193245;color:#f3f5ee;padding:14px;overflow:auto}
+#tools .columns{display:grid;grid-template-columns:1fr 1.3fr;gap:26px}
+#tools .columns section{min-width:0}
+#tools textarea{width:100%;height:215px;padding:10px;resize:vertical;border:1px solid #a6b3bc;margin-top:4px;white-space:pre;overflow:auto;overflow-wrap:normal}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+#logInfo{font:700 15px/1.5 Consolas,monospace;color:#174ba2}
+#logStatus{color:#39556a;overflow-wrap:anywhere}
+#logStatus.bad{color:#a73511;background:#fff0db;border-left:4px solid;padding:8px}
+@media(max-width:950px){
+ header .wrap .offline{display:none}
+ #tools .columns{grid-template-columns:1fr;gap:4px}
+ #tools .columns section:last-child{grid-row:1}
+ #tools{padding:15px}
+ #tools textarea{height:155px}
+ #tools button{padding:0 8px;font-size:13px}
+ #tools .actions{gap:4px}
+ #tools .primary{min-width:0}
+ #tools pre{font-size:13px}
+}
+#loaded{padding:6px 0;font-weight:700}
+#lab .meta{padding:22px 0 10px}
+#lab .meta .labNote{text-align:right}
+#experiment label.seeds{flex:1.3}
+#experiment .primary{width:auto}
+.tuner{display:grid;grid-template-columns:120px 1fr 1fr 1.6fr;align-items:center;gap:22px;margin:8px 0;padding:10px 16px;background:#e1eaf6;border-radius:9px}
+.tuner input{accent-color:var(--blue);padding:0;margin:3px 0;height:20px}
+.tuner output{color:#123c85;font-size:16px;float:right}
+#labStatus{margin:11px 0}
+#metrics{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:9px}
+#metrics>div{border-radius:11px;border:1px solid #ccd5db;background:white;padding:15px 19px}
+#metrics .mainMetric{background:#173248;color:white}
+#metrics strong{font:700 39px/1.2 Consolas,monospace;display:block}
+#metrics .mainMetric strong{color:#ffca72}
+#metrics span{font-size:14px}
+.filter{margin:22px 0 4px}
+.filter select{max-width:180px;margin:0}
+.change{display:grid;grid-template-columns:1.15fr .85fr 1.1fr 1.45fr .91fr .72fr;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #d1dadd;font-size:16px;background:white}
+#changes{margin-top:14px;border-radius:10px;overflow:hidden}
+.change small{display:block;letter-spacing:0;color:#586b79;margin-top:5px;font-weight:400}
+.change.labels{background:#193245;color:white;font-size:14px}
+.openPair{display:flex;gap:6px}
+.openPair button{height:36px;padding:0 12px;border:0;color:#163e96;background:#e4ecff}
+.openPair button+button{color:#a3370c;background:#ffe4d0}
+.pages{padding:14px 0 30px}
+@media(max-width:950px){
+ .change{font-size:14px;gap:5px;padding:10px}
+ nav{margin-left:auto;gap:0}
+ nav button{padding:0 10px}
+ .tuner{gap:12px;grid-template-columns:auto 1fr 1fr}
+ .tuner span{grid-column:1/-1}
+}
+@media(max-width:760px){
+ header .wrap{justify-content:space-between}
+ header .wrap nav{order:3;width:100%;justify-content:space-between}
+ header .wrap nav button{font-size:14px;padding:0 8px;flex:1}
+ header .wrap .brand{font-size:22px}
+ header .wrap .brand i{width:27px}
+ header .wrap #help{font-size:14px}
+ .tuner{grid-template-columns:1fr 1fr;padding:10px}
+ .tuner b{grid-column:1/-1}
+ #lab .meta .labNote{text-align:left}
+ #lab .meta{padding:12px 0 0}
+ #lab .meta h1{font-size:30px}
+ #labStatus,.labNote,.tuner span{font-size:13px}
+ #metrics{grid-template-columns:repeat(3,1fr);gap:5px}
+ #metrics .mainMetric{grid-column:1/-1}
+ #metrics>div{padding:8px 10px}
+ #metrics small{font-size:11px;letter-spacing:0}
+ #metrics strong{font-size:24px}
+ .filter{margin-top:12px}.filter select{max-width:130px}
+ .change{grid-template-columns:1fr 1fr;gap:10px 5px;padding:13px}
+ .change.labels{display:none}
+ .change>:nth-child(even){text-align:right;justify-content:flex-end}
+ .change>:nth-child(5):before{content:'Profit Δ  '}
+ .pages{font-size:13px}
+}
